@@ -57,7 +57,7 @@ async function request(path, options = {}, retry = true) {
     headers['Content-Type'] = 'application/json';
   }
 
-  const response = await fetch(`/api${path}`, {
+  const response = await fetch(`/api/v1${path}`, {
     ...options,
     headers,
     credentials: 'same-origin'
