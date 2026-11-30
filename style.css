@@ -407,3 +407,14 @@ td strong {
   #adminApp main { margin: 0; width: 100%; }
 }
 #adminApp { width: 100%; }
+
+/* Ajustes del menú para las nuevas secciones, sin modificar la identidad visual. */
+.sidebar { overflow-y: auto; }
+.sidebar .menu-title { margin-top: 35px; }
+.sidebar .foot { position: static; margin-top: 24px; }
+.sidebar .nav { padding: 11px 12px; }
+#moduleFields select { width: 100%; }
+@media (max-width: 1050px) {
+  .sidebar { overflow: visible; }
+  .sidebar .nav { font-size: 12px; }
+}

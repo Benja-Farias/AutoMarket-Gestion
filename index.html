@@ -25,7 +25,12 @@
       <div class="logo">AUTOMARKET</div>
       <div class="menu-title">ADMINISTRACIÓN</div>
       <button type="button" class="nav active" id="vehiclesTab">▦ &nbsp; Vehículos</button>
-      <button type="button" class="nav" id="customersTab">◈ &nbsp; Clientes</button>
+      <button type="button" class="nav" id="usersTab">◈ &nbsp; Usuarios registrados</button>
+      <button type="button" class="nav" id="contactsTab">✉ &nbsp; Consultas</button>
+      <button type="button" class="nav" id="branchesTab">⌂ &nbsp; Sucursales</button>
+      <button type="button" class="nav" id="sellersTab">♙ &nbsp; Vendedores</button>
+      <button type="button" class="nav" id="salesTab">▣ &nbsp; Ventas</button>
+      <button type="button" class="nav" id="reservationsTab">◷ &nbsp; Reservas</button>
       <div class="foot">
         <div id="adminUser"></div>
         <button type="button" class="secondary logout" id="logoutButton">Cerrar sesión</button>
@@ -46,10 +51,6 @@
         <div class="stat"><span>Disponibles</span><strong id="disponibles">—</strong><small>Inventario activo</small></div>
         <div class="stat"><span>Reservados</span><strong id="reservados">—</strong><small>Fuera de oferta</small></div>
         <div class="stat"><span>Vendidos</span><strong id="vendidos">—</strong><small>Historial</small></div>
-      </section>
-
-      <section class="stats" id="customerStats" hidden>
-        <div class="stat"><span>Total de clientes</span><strong id="totalCustomers">—</strong><small>Registros comerciales</small></div>
       </section>
 
       <section class="panel" id="vehiclesSection">
@@ -76,22 +77,22 @@
         <div class="table-footer" id="vehicleCount"></div>
       </section>
 
-      <section class="panel" id="customersSection" hidden>
+      <section class="panel" id="moduleSection" hidden>
         <div class="panel-head">
-          <div><h2>Clientes</h2><p>Gestión de clientes comerciales; no modifica cuentas de login</p></div>
-          <button class="primary" type="button" id="newCustomer">+ Nuevo cliente</button>
+          <div><h2 id="moduleTitle">Administración</h2><p id="moduleDescription"></p></div>
+          <button class="primary" type="button" id="newModule" hidden>+ Nuevo registro</button>
         </div>
         <div class="filters">
-          <input id="customerSearch" placeholder="Buscar nombre, ID o correo" aria-label="Buscar cliente">
-          <button class="secondary" type="button" id="refreshCustomers">Actualizar</button>
+          <input id="moduleSearch" placeholder="Buscar en esta sección" aria-label="Buscar registros">
+          <button class="secondary" type="button" id="refreshModule">Actualizar</button>
         </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>CLIENTE</th><th>ID / RUT</th><th>CORREO</th><th>TELÉFONO</th><th>ACCIONES</th></tr></thead>
-            <tbody id="customerRows"><tr><td colspan="5">Cargando...</td></tr></tbody>
+            <thead><tr id="moduleHead"></tr></thead>
+            <tbody id="moduleRows"><tr><td>Cargando...</td></tr></tbody>
           </table>
         </div>
-        <div class="table-footer" id="customerCount"></div>
+        <div class="table-footer" id="moduleCount"></div>
       </section>
     </main>
   </div>
@@ -113,7 +114,7 @@
           <label>Precio CLP<input name="precio" type="number" min="1" step="1" required></label>
           <label>Kilometraje<input name="km" type="number" min="0" step="1" required></label>
           <label>Color<input name="color" maxlength="60"></label>
-          <label>Sucursal (ID)<input name="idSucursal" type="number" min="1"></label>
+          <label>Sucursal<select name="idSucursal" id="vehicleBranch"><option value="">Sin sucursal</option></select></label>
           <label>Condición<select name="estado"><option>Nuevo</option><option>Usado</option></select></label>
           <label>Estado de inventario<select name="estadoInventario"><option>DISPONIBLE</option><option>RESERVADO</option><option>VENDIDO</option></select></label>
           <label>Tipo<select name="tipoVehiculo"><option value="">Sin especificar</option><option>SEDAN</option><option>SUV</option><option>PICKUP</option><option>HATCHBACK</option><option>CAMIONETA</option></select></label>
@@ -130,24 +131,17 @@
     </div>
   </div>
 
-  <div class="overlay" id="customerOverlay" hidden>
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="customerModalTitle">
+  <div class="overlay" id="moduleOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="moduleModalTitle">
       <div class="modal-top">
-        <div><span class="eyebrow" id="customerFormType">CREATE</span><h2 id="customerModalTitle">Nuevo cliente</h2></div>
-        <button class="icon" type="button" id="closeCustomer" aria-label="Cerrar">×</button>
+        <div><span class="eyebrow" id="moduleFormType">CREATE</span><h2 id="moduleModalTitle">Nuevo registro</h2></div>
+        <button class="icon" type="button" id="closeModule" aria-label="Cerrar">×</button>
       </div>
-      <form id="customerForm">
-        <div class="fields">
-          <label>ID cliente / RUT<input name="idCliente" required maxlength="20"></label>
-          <label>Nombre<input name="nombre" required maxlength="100"></label>
-          <label>Apellido<input name="apellido" required maxlength="100"></label>
-          <label>Correo<input name="correoElectronico" type="email" required maxlength="180"></label>
-          <label>Teléfono<input name="telefono" required maxlength="30"></label>
-          <label>Dirección<input name="direccion" required maxlength="250"></label>
-        </div>
+      <form id="moduleForm">
+        <div class="fields" id="moduleFields"></div>
         <div class="actions">
-          <button class="secondary" type="button" id="cancelCustomer">Cancelar</button>
-          <button class="primary" type="submit" id="saveCustomer">Guardar cliente</button>
+          <button class="secondary" type="button" id="cancelModule">Cancelar</button>
+          <button class="primary" type="submit" id="saveModule">Guardar</button>
         </div>
       </form>
     </div>
