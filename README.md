@@ -1,6 +1,6 @@
-# AutoMarket — Gestión administrativa
+# AutoMarket 
 
-Página administrativa independiente del frontend React. Conserva la interfaz del CRUD original y se publica bajo `/gestion/`.
+Página administrativa independiente 
 
 ## Secciones
 

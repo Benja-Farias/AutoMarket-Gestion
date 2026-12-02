@@ -120,7 +120,9 @@
           <label>Tipo<select name="tipoVehiculo"><option value="">Sin especificar</option><option>SEDAN</option><option>SUV</option><option>PICKUP</option><option>HATCHBACK</option><option>CAMIONETA</option></select></label>
           <label>Transmisión<input name="transmision" required value="Automático"></label>
           <label>Combustible<input name="combustible" required value="Bencina"></label>
-          <label>Imagen del catálogo<select name="imagen"><option>auto1</option><option>auto2</option><option>auto3</option></select></label>
+          <label>Imagen predeterminada<select name="imagen"><option>auto1</option><option>auto2</option><option>auto3</option></select></label>
+          <label>Fotografías (máximo 5, JPG/PNG/WebP, 5 MB por imagen)<input id="vehiclePhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+          <div id="vehiclePhotoPreview" class="photo-preview" aria-live="polite"></div>
           <label class="check-field"><input name="destacado" type="checkbox"> Destacado en catálogo</label>
         </div>
         <div class="actions">

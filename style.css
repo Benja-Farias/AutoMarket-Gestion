@@ -408,7 +408,6 @@ td strong {
 }
 #adminApp { width: 100%; }
 
-/* Ajustes del menú para las nuevas secciones, sin modificar la identidad visual. */
 .sidebar { overflow-y: auto; }
 .sidebar .menu-title { margin-top: 35px; }
 .sidebar .foot { position: static; margin-top: 24px; }
@@ -418,3 +417,5 @@ td strong {
   .sidebar { overflow: visible; }
   .sidebar .nav { font-size: 12px; }
 }
+
+.photo-preview { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px; }

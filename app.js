@@ -179,7 +179,7 @@ const modules = {
   users: {
     title: 'Usuarios registrados', path: '/admin/usuarios', readOnly: true,
     description: 'Cuentas reales de AutoMarket. No se muestran contraseñas.',
-    columns: [['nombre', 'NOMBRE'], ['correo', 'CORREO'], ['rol', 'ROL']]
+    columns: [['nombre', 'NOMBRE'], ['correo', 'CORREO'], ['telefono', 'TELÉFONO'], ['rol', 'ROL']]
   },
   contacts: {
     title: 'Consultas', path: '/admin/contactos', readOnly: true,
@@ -311,6 +311,7 @@ async function openVehicleForm(vehicle = null) {
   } catch (error) { toast("No se pudieron cargar las sucursales: " + error.message); return; }
   state.editingVehicleId = vehicle?.id || null;
   $('vehicleForm').reset();
+  $('vehiclePhotoPreview').innerHTML = (vehicle?.imagenes || []).map(url => `<img src="${escapeHtml(url)}" alt="Foto del vehículo" style="width:95px;height:75px;object-fit:cover;margin:4px;border-radius:5px">`).join('');
   $('vehicleModalTitle').textContent = vehicle ? 'Editar vehículo' : 'Nuevo vehículo';
   $('vehicleFormType').textContent = vehicle ? 'UPDATE' : 'CREATE';
   $('saveVehicle').textContent = vehicle ? 'Guardar cambios' : 'Crear vehículo';
@@ -346,6 +347,7 @@ function vehicleInput() {
     precio: Number(data.precio),
     idSucursal: data.idSucursal ? Number(data.idSucursal) : null,
     destacado: form.elements.namedItem('destacado').checked,
+    imagenes: state.editingVehicleId ? (state.vehicles.find(v => v.id === state.editingVehicleId)?.imagenes || []) : [],
     estadoInventario: data.estadoInventario || 'DISPONIBLE'
   };
 }
@@ -356,9 +358,21 @@ async function saveVehicle(event) {
   const path = editingId ? `/vehiculos/${encodeURIComponent(editingId)}` : '/vehiculos';
 
   try {
+    const input = vehicleInput();
+    const photos = Array.from($('vehiclePhotos').files || []);
+    if (input.imagenes.length + photos.length > 5) throw new Error('Se permiten máximo 5 imágenes por vehículo.');
+    for (const photo of photos) {
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(photo.type) || photo.size > 5 * 1024 * 1024) {
+        throw new Error('Solo JPG, PNG o WebP de hasta 5 MB.');
+      }
+      const body = new FormData();
+      body.append('archivo', photo);
+      const result = await request('/imagenes', { method: 'POST', body });
+      input.imagenes.push(result.url);
+    }
     await request(path, {
       method: editingId ? 'PUT' : 'POST',
-      body: JSON.stringify(vehicleInput())
+      body: JSON.stringify(input)
     });
     closeVehicleForm();
     toast(editingId ? 'Vehículo actualizado.' : 'Vehículo registrado.');
@@ -592,3 +606,17 @@ function bindEvents() {
 
 bindEvents();
 restoreSession();
+
+$('vehiclePhotos').addEventListener('change', (event) => {
+  const files = Array.from(event.target.files || []);
+  if (files.length > 5) { toast('Máximo 5 imágenes.'); event.target.value = ''; return; }
+  const previews = files.map(file => {
+    const img = document.createElement('img');
+    img.src = URL.createObjectURL(file);
+    img.alt = 'Fotografía seleccionada';
+    img.style.cssText = 'width:95px;height:75px;object-fit:cover;border-radius:5px';
+    img.addEventListener('load', () => URL.revokeObjectURL(img.src), { once: true });
+    return img;
+  });
+  $('vehiclePhotoPreview').replaceChildren(...previews);
+});
